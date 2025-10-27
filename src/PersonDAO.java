@@ -5,6 +5,22 @@ import java.sql.Statement;
 
 public class PersonDAO {
 
+
+    public PersonDAO() throws SQLException{
+
+        String sql = """
+                CREATE TABLE IF NOT EXISTS persons(
+                person_id INT PRIMARY KEY AUTO_INCREMENT,
+                person_name VARCHAR(50),
+                person_age INT)
+                """;
+
+        try(Connection conn = Database.getConnection();
+        Statement statement = conn.createStatement()){
+            statement.execute(sql);
+        }
+    }
+
     public void getAllPersons() throws SQLException {
         String sqlQuery = "SELECT * FROM persons";
 
