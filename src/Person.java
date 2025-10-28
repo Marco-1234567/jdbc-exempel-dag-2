@@ -1,5 +1,7 @@
 public class Person {
 
+
+    //POJO = Plain Old Java Object
     private int id;
 
     private String name;

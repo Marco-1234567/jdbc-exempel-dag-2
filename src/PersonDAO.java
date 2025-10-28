@@ -2,12 +2,13 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PersonDAO {
 
 
-    public PersonDAO() throws SQLException{
+    public PersonDAO() {
 
         String sql = """
                 CREATE TABLE IF NOT EXISTS persons(
@@ -19,10 +20,13 @@ public class PersonDAO {
         try(Connection conn = Database.getConnection();
         Statement statement = conn.createStatement()){
             statement.execute(sql);
+        } catch (SQLException e){
+            e.printStackTrace();
         }
     }
 
     public List<Person> getAllPersons() {
+        List<Person> persons = new ArrayList<>();
         String sqlQuery = "SELECT * FROM persons";
 
         try( Connection conn = Database.getConnection();
@@ -30,14 +34,72 @@ public class PersonDAO {
              ResultSet rs = statement.executeQuery(sqlQuery);){
 
             while(rs.next()){
-                System.out.print("name: " + rs.getString("person_name"));
-                System.out.println(", age: " + rs.getInt("person_age")+ " years old");
+               persons.add(new Person(rs.getInt("person_id"),
+                       rs.getString("person_name"),
+                       rs.getInt("person_age")));
             }
         }catch (SQLException e){
             e.printStackTrace();
         }
 
+        return persons;
 
+    }
 
+    public void addPerson(Person person){
+        String sql = "INSERT INTO persons (person_name,person_age) " +
+                "VALUES ('"+person.getName()+"', "+person.getAge()+")";
+
+        try(Connection conn = Database.getConnection();
+        Statement statement = conn.createStatement()){
+            statement.executeUpdate(sql);
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+
+    }
+
+    public int deletePerson(int id){
+        String sql = "DELETE FROM persons WHERE person_id = "+ id;
+
+        try(Connection conn = Database.getConnection();
+            Statement statement = conn.createStatement()){
+            return statement.executeUpdate(sql);
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+
+        return 0;
+    }
+
+    public Person getPersonById(int id){
+        String sql = "SELECT * FROM persons WHERE person_id = " + id;
+
+        try(Connection conn = Database.getConnection();
+            Statement statement = conn.createStatement();
+            ResultSet rs = statement.executeQuery(sql)){
+
+            if(rs.next()){
+                return new Person(rs.getInt("person_id"),
+                        rs.getString("person_name"),
+                        rs.getInt("person_age"));
+            }
+
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return  null;
+    }
+
+    public int updatePerson(Person person){
+        String sql = "UPDATE persons SET person_name = '"
+                +person.getName()+"', person_age = "+person.getAge()+" WHERE person_id = "+person.getId();
+        try(Connection conn = Database.getConnection();
+            Statement statement = conn.createStatement()){
+           return statement.executeUpdate(sql);
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return 0;
     }
 }

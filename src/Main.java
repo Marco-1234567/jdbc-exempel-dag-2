@@ -6,14 +6,8 @@ public class Main {
     public static void main(String[] args) {
 
 
-
-
-        try {
-            PersonDAO personDAO = new PersonDAO();
-            personDAO.getAllPersons();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        PersonController controller = new PersonController();
+        controller.runMenu();
 
     }
 }
