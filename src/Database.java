@@ -3,6 +3,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+
+// controller <-> service <-> dao/repo <-> databas
 public class Database {
 
     private static final String URL_ROOT = "jdbc:mysql://localhost:3306/";

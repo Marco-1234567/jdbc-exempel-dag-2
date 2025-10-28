@@ -2,6 +2,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 
 public class PersonDAO {
 
@@ -21,7 +22,7 @@ public class PersonDAO {
         }
     }
 
-    public void getAllPersons() throws SQLException {
+    public List<Person> getAllPersons() {
         String sqlQuery = "SELECT * FROM persons";
 
         try( Connection conn = Database.getConnection();
@@ -32,6 +33,8 @@ public class PersonDAO {
                 System.out.print("name: " + rs.getString("person_name"));
                 System.out.println(", age: " + rs.getInt("person_age")+ " years old");
             }
+        }catch (SQLException e){
+            e.printStackTrace();
         }
 
 
