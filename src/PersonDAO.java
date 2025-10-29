@@ -66,11 +66,13 @@ public class PersonDAO {
     }
 
     public int deletePerson(int id){
-        String sql = "DELETE FROM persons WHERE person_id = "+ id;
+        String sql = "DELETE FROM persons WHERE person_id = ?";
 
         try(Connection conn = Database.getConnection();
-            Statement statement = conn.createStatement()){
-            return statement.executeUpdate(sql);
+            PreparedStatement statement = conn.prepareStatement(sql)){
+            statement.setInt(1,id);
+            return statement.executeUpdate();
+
         }catch (SQLException e){
             e.printStackTrace();
         }
@@ -79,17 +81,22 @@ public class PersonDAO {
     }
 
     public Person getPersonById(int id){
-        String sql = "SELECT * FROM persons WHERE person_id = " + id;
+        String sql = "SELECT * FROM persons WHERE person_id = ?";
 
         try(Connection conn = Database.getConnection();
-            Statement statement = conn.createStatement();
-            ResultSet rs = statement.executeQuery(sql)){
+            PreparedStatement statement = conn.prepareStatement(sql))
+           {
+               statement.setInt(1,id);
+               try(ResultSet rs = statement.executeQuery()){
+                   if(rs.next()){
+                       return new Person(rs.getInt("person_id"),
+                               rs.getString("person_name"),
+                               rs.getInt("person_age"));
+                   }
 
-            if(rs.next()){
-                return new Person(rs.getInt("person_id"),
-                        rs.getString("person_name"),
-                        rs.getInt("person_age"));
-            }
+               }catch (SQLException e2){
+                   e2.printStackTrace();
+               }
 
         }catch (SQLException e){
             e.printStackTrace();
@@ -98,11 +105,15 @@ public class PersonDAO {
     }
 
     public int updatePerson(Person person){
-        String sql = "UPDATE persons SET person_name = '"
-                +person.getName()+"', person_age = "+person.getAge()+" WHERE person_id = "+person.getId();
+        String sql = "UPDATE persons SET person_name = ?, person_age = ? WHERE person_id = ?";
         try(Connection conn = Database.getConnection();
-            Statement statement = conn.createStatement()){
-           return statement.executeUpdate(sql);
+            PreparedStatement statement = conn.prepareStatement(sql)){
+
+            statement.setString(1, person.getName());
+            statement.setInt(2,person.getAge());
+            statement.setInt(3,person.getId());
+
+           return statement.executeUpdate();
         }catch (SQLException e){
             e.printStackTrace();
         }
