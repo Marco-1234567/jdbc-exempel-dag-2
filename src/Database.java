@@ -15,6 +15,8 @@ public class Database {
 
     private static final String DB_NAME= "exempel_db";
 
+    private static final String MULTIQUERIES = "?allowMultiQueries=true";
+
 
     static {
         try(
@@ -29,7 +31,7 @@ public class Database {
     }
 
     public static Connection getConnection() throws SQLException {
-        String url_db = URL_ROOT+DB_NAME;
+        String url_db = URL_ROOT+DB_NAME+MULTIQUERIES;
         return DriverManager.getConnection(url_db,USER,PASSWORD);
     }
 }

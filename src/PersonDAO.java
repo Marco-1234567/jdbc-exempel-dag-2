@@ -1,7 +1,4 @@
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,13 +43,22 @@ public class PersonDAO {
 
     }
 
+    //name =a',1); DROP TABLE persons; --
+//    "INSERT INTO persons (person_name,person_age) VALUES ('a',1);" +
+//            " DROP TABLE;" +
+//            " --, 45)"
+
     public void addPerson(Person person){
         String sql = "INSERT INTO persons (person_name,person_age) " +
-                "VALUES ('"+person.getName()+"', "+person.getAge()+")";
+                "VALUES (?, ?)";
 
         try(Connection conn = Database.getConnection();
-        Statement statement = conn.createStatement()){
-            statement.executeUpdate(sql);
+        PreparedStatement statement = conn.prepareStatement(sql)){
+
+            statement.setString(1, person.getName());
+            statement.setInt(2,person.getAge());
+
+           statement.executeUpdate();
         }catch (SQLException e){
             e.printStackTrace();
         }
