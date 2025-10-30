@@ -1,3 +1,5 @@
+package model;
+
 public class Account {
 
     private int id;
@@ -35,7 +37,7 @@ public class Account {
 
     @Override
     public String toString() {
-        return "Account{" +
+        return "model.Account{" +
                 "id=" + id +
                 ", personId=" + personId +
                 ", balance=" + balance +

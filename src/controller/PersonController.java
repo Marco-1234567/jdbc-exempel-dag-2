@@ -1,4 +1,9 @@
-import java.security.spec.RSAOtherPrimeInfo;
+package controller;
+
+import model.Person;
+import service.AccountService;
+import service.PersonService;
+
 import java.util.Optional;
 import java.util.Scanner;
 
@@ -50,7 +55,7 @@ public class PersonController {
         int iamount = getAnInt();
 
         accountService.transfer(idFrom, idTo,iamount);
-        
+
 
     }
 
@@ -60,8 +65,10 @@ public class PersonController {
 
         int balance = accountService.getBalanceFromPersonId(id);
 
-        Person p = service.dao.getPersonById(id);
-        System.out.println(p.getName() + " har " + balance + " på kontot");
+        Optional<Person> person = service.getPesonById(id);
+
+        person.ifPresent( p -> System.out.println(p.getName() + " har " + balance + " på kontot"));
+
     }
 
     private void createAccount() {

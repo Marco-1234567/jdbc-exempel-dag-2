@@ -1,3 +1,8 @@
+package dao;
+
+import model.Person;
+import util.Database;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +27,7 @@ public class PersonDAO {
                 """;
 
         try(Connection conn = Database.getConnection();
-        Statement statement = conn.createStatement()){
+            Statement statement = conn.createStatement()){
             statement.execute(sql);
         } catch (SQLException e){
             e.printStackTrace();

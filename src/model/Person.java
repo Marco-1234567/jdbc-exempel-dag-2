@@ -1,3 +1,5 @@
+package model;
+
 public class Person {
 
 
@@ -45,7 +47,7 @@ public class Person {
 
     @Override
     public String toString() {
-        return "Person{" +
+        return "model.Person{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", age=" + age +
