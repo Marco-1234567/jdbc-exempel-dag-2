@@ -4,6 +4,13 @@ import java.util.List;
 
 public class PersonDAO {
 
+//        String sql = """
+//                CREATE TABLE IF NOT EXISTS accounts(
+//                account_id INT PRIMARY KEY AUTO_INCREMENT,
+//                person_id INT,
+//                balance INT,
+//                FOREIGN KEY (person_id) REFERENCES persons(person_id))
+//                """;
 
     public PersonDAO() {
 

@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class PersonController {
     
     PersonService service = new PersonService();
+    AccountService accountService = new AccountService();
     
     Scanner sc = new Scanner(System.in);
     
@@ -17,6 +18,9 @@ public class PersonController {
             System.out.println("3. radera en person");
             System.out.println("4. hämta person baserat på id");
             System.out.println("5. uppdatera en person");
+            System.out.println("6. skapa konto");
+            System.out.println("7. visa saldo");
+            System.out.println("8. för över pengar");
             System.out.println("0. avsluta");
 
             int input = getAnInt();
@@ -27,11 +31,48 @@ public class PersonController {
                 case 3 -> deletePerson();
                 case 4 -> findById();
                 case 5 -> updatePerson();
+                case 6 -> createAccount();
+                case 7 -> getBalance();
+                case 8 -> transferMoney();
                 case 0 -> {
                     return;
                 }
             }
         }
+    }
+
+    private void transferMoney() {
+        System.out.println("ange id på sändare:");
+        int idFrom = getAnInt();
+        System.out.println("ange id på mottagare:");
+        int idTo = getAnInt();
+        System.out.println("ange summa:");
+        int iamount = getAnInt();
+
+        accountService.transfer(idFrom, idTo,iamount);
+        
+
+    }
+
+    private void getBalance() {
+        System.out.println("ange id på kontoinnehavare:");
+        int id = getAnInt();
+
+        int balance = accountService.getBalanceFromPersonId(id);
+
+        Person p = service.dao.getPersonById(id);
+        System.out.println(p.getName() + " har " + balance + " på kontot");
+    }
+
+    private void createAccount() {
+        System.out.println("ange id på kontoinnehavare:");
+        int id = getAnInt();
+        System.out.println("Hur många pengar har hen?");
+        int balance = getAnInt();
+
+        accountService.createAccount(id,balance);
+
+
     }
 
     private void updatePerson() {
